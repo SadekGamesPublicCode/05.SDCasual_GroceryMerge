@@ -13,12 +13,12 @@ public class GenMNSC : Singleton<GenMNSC>
     [HideInInspector] ArcadeSC arcadeCtr;
     [HideInInspector] ChallengeSC challengeCtr;
     [HideInInspector] HomeSC menuCtr;
-    [HideInInspector] AdsMN adsMN;
 
+    [SerializeField] AdsMN adsMN;
     [SerializeField] SoundSC sfxCtr;
     [SerializeField] MainThemeSC themeCtr;
     [SerializeField] InputField inputNewName;
-
+    [SerializeField] GameObject updateNotifyPnl;
     public int deviceType;
     public int curGameMode;
     public string today;
@@ -33,13 +33,10 @@ public class GenMNSC : Singleton<GenMNSC>
         if (Application.platform == RuntimePlatform.OSXEditor || Application.platform == RuntimePlatform.Android) deviceType = 1;
         else if (Application.platform == RuntimePlatform.WindowsEditor || Application.platform == RuntimePlatform.WebGLPlayer) deviceType = 2;
         HideAllPanel();
-        Invoke(nameof(AssistAdsMn), 10f);
         today = (DateTime.Today.Day).ToString();
 
         interAdsCount = 0;
         targetInterAdsCount = 3;
-
-        Invoke(nameof(AssistAdsMn), 10f);
     }
     void Update() { }
     public void AssistObjectPreload(int sceneOder)
@@ -175,5 +172,17 @@ public class GenMNSC : Singleton<GenMNSC>
         {
             challengeCtr.OnEraseCurItemOnScreen();
         }
+    }
+     public void OnShowNotify()
+    {
+        updateNotifyPnl.gameObject.SetActive(true);
+    }
+    public void OnGoesToStore()
+    {
+        if (Application.platform == RuntimePlatform.Android)
+        {
+            Application.OpenURL("https://play.google.com/store/apps/details?id=com.SDSoft.MergeGrocery&pcampaignid=web_share");
+        }
+        else if (Application.platform == RuntimePlatform.IPhonePlayer) { }
     }
 }

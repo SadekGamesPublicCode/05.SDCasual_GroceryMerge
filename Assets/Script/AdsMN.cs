@@ -102,7 +102,6 @@ public class AdsMN : MonoBehaviour
                 bannerAds.LoadAd();
                 break;
         }
-        Invoke(nameof(ShowBannerAds), 10f);
     }
 
     public void ShowBannerAds() => bannerAds.ShowAd();
@@ -215,11 +214,13 @@ public class AdsMN : MonoBehaviour
     #region Banner AdInfo
     void BannerOnAdLoadedEvent(LevelPlayAdInfo adInfo)
     {
+        ShowBannerAds();
         Debug.Log($"[LevelPlaySample] Received BannerOnAdLoadedEvent With AdInfo: {adInfo}");
     }
 
     void BannerOnAdLoadFailedEvent(LevelPlayAdError error)
     {
+        LoadAds(4);
         Debug.Log($"[LevelPlaySample] Received BannerOnAdLoadFailedEvent With Error: {error}");
     }
 
